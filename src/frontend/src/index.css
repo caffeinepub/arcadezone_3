@@ -1,0 +1,161 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Cyberpunk dark theme */
+    --background: 0.08 0.015 265;
+    --foreground: 0.96 0.01 265;
+    --card: 0.11 0.02 265;
+    --card-foreground: 0.96 0.01 265;
+    --popover: 0.13 0.025 265;
+    --popover-foreground: 0.96 0.01 265;
+    --primary: 0.85 0.18 200;
+    --primary-foreground: 0.08 0.015 265;
+    --secondary: 0.65 0.28 320;
+    --secondary-foreground: 0.96 0.01 265;
+    --muted: 0.15 0.02 265;
+    --muted-foreground: 0.55 0.02 255;
+    --accent: 0.55 0.22 285;
+    --accent-foreground: 0.96 0.01 265;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.22 0.04 265;
+    --input: 0.18 0.03 265;
+    --ring: 0.85 0.18 200;
+    --chart-1: 0.85 0.18 200;
+    --chart-2: 0.65 0.28 320;
+    --chart-3: 0.55 0.22 285;
+    --chart-4: 0.75 0.2 90;
+    --chart-5: 0.7 0.22 45;
+    --sidebar: 0.11 0.02 265;
+    --sidebar-foreground: 0.96 0.01 265;
+    --sidebar-primary: 0.85 0.18 200;
+    --sidebar-primary-foreground: 0.08 0.015 265;
+    --sidebar-accent: 0.55 0.22 285;
+    --sidebar-accent-foreground: 0.96 0.01 265;
+    --sidebar-border: 0.22 0.04 265;
+    --sidebar-ring: 0.85 0.18 200;
+    /* Neon color variables */
+    --neon-cyan: oklch(0.85 0.18 200);
+    --neon-magenta: oklch(0.65 0.28 320);
+    --neon-violet: oklch(0.55 0.22 285);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    background-color: oklch(0.08 0.015 265);
+    background-image: radial-gradient(
+        ellipse 80% 50% at 50% -20%,
+        oklch(0.55 0.22 285 / 0.15) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 80% 80%,
+        oklch(0.65 0.28 320 / 0.08) 0%,
+        transparent 50%
+      );
+  }
+}
+
+@layer utilities {
+  .font-orbitron {
+    font-family: "Orbitron", sans-serif;
+  }
+
+  .neon-border-cyan {
+    border: 1px solid oklch(0.85 0.18 200 / 0.6);
+    box-shadow: 0 0 8px oklch(0.85 0.18 200 / 0.4), 0 0 20px
+      oklch(0.85 0.18 200 / 0.15), inset 0 0 8px oklch(0.85 0.18 200 / 0.05);
+  }
+
+  .neon-border-magenta {
+    border: 1px solid oklch(0.65 0.28 320 / 0.6);
+    box-shadow: 0 0 8px oklch(0.65 0.28 320 / 0.4), 0 0 20px
+      oklch(0.65 0.28 320 / 0.15), inset 0 0 8px oklch(0.65 0.28 320 / 0.05);
+  }
+
+  .neon-border-violet {
+    border: 1px solid oklch(0.55 0.22 285 / 0.6);
+    box-shadow: 0 0 8px oklch(0.55 0.22 285 / 0.4), 0 0 20px
+      oklch(0.55 0.22 285 / 0.15);
+  }
+
+  .neon-text-cyan {
+    color: oklch(0.85 0.18 200);
+    text-shadow: 0 0 10px oklch(0.85 0.18 200 / 0.7), 0 0 30px
+      oklch(0.85 0.18 200 / 0.4);
+  }
+
+  .neon-text-magenta {
+    color: oklch(0.65 0.28 320);
+    text-shadow: 0 0 10px oklch(0.65 0.28 320 / 0.7), 0 0 30px
+      oklch(0.65 0.28 320 / 0.4);
+  }
+
+  .neon-glow-btn-cyan {
+    background: transparent;
+    border: 1.5px solid oklch(0.85 0.18 200);
+    color: oklch(0.85 0.18 200);
+    box-shadow: 0 0 10px oklch(0.85 0.18 200 / 0.5), inset 0 0 10px
+      oklch(0.85 0.18 200 / 0.05);
+    transition: all 0.2s ease;
+  }
+  .neon-glow-btn-cyan:hover {
+    background: oklch(0.85 0.18 200 / 0.15);
+    box-shadow: 0 0 20px oklch(0.85 0.18 200 / 0.7), inset 0 0 15px
+      oklch(0.85 0.18 200 / 0.1);
+  }
+
+  .neon-glow-btn-magenta {
+    background: linear-gradient(
+      135deg,
+      oklch(0.65 0.28 320 / 0.2),
+      oklch(0.55 0.22 285 / 0.2)
+    );
+    border: 1.5px solid oklch(0.65 0.28 320);
+    color: oklch(0.65 0.28 320);
+    box-shadow: 0 0 10px oklch(0.65 0.28 320 / 0.5), inset 0 0 10px
+      oklch(0.65 0.28 320 / 0.05);
+    transition: all 0.2s ease;
+  }
+  .neon-glow-btn-magenta:hover {
+    background: linear-gradient(
+      135deg,
+      oklch(0.65 0.28 320 / 0.3),
+      oklch(0.55 0.22 285 / 0.3)
+    );
+    box-shadow: 0 0 20px oklch(0.65 0.28 320 / 0.7), inset 0 0 15px
+      oklch(0.65 0.28 320 / 0.1);
+  }
+
+  .retro-grid {
+    background-image: linear-gradient(
+        oklch(0.85 0.18 200 / 0.08) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, oklch(0.85 0.18 200 / 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center center;
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.85 0.18 200),
+      oklch(0.65 0.28 320)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
